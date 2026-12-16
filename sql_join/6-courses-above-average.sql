@@ -2,7 +2,7 @@
 
 SELECT courses.title AS courses_title
 FROM courses
-LEFT JOIN enrollments
+INNER JOIN enrollments
 ON courses.id = enrollments.course_id
 GROUP BY courses.id, courses.title
 HAVING COUNT(enrollments.course_id) > (
@@ -10,7 +10,7 @@ HAVING COUNT(enrollments.course_id) > (
 	FROM (
 		SELECT COUNT(enrollments.course_id) AS total
 		FROM courses
-		LEFT JOIN enrollments
+		INNER JOIN enrollments
 		ON courses.id = enrollments.course_id
 		GROUP BY courses.id
 	) AS enrollments_counts
