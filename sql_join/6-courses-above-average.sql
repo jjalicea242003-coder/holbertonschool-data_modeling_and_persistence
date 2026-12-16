@@ -1,6 +1,6 @@
 -- Retrieve courses with enrollment counts above the average enrollment per course.
 
-SELECT courses.title AS course_title
+SELECT courses.title AS courses_title
 FROM courses
 LEFT JOIN enrollments
 ON courses.id = enrollments.course_id
