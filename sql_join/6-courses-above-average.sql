@@ -1,0 +1,18 @@
+-- Retrieve courses with enrollment counts above the average enrollment per course.
+
+SELECT courses.title AS course_title
+FROM courses
+LEFT JOIN enrollments
+ON courses.id = enrollments.course_id
+GROUP BY courses.id, courses.title
+HAVING COUNT(enrollments.course_id) > (
+	SELECT AVG(total)
+	FROM (
+		SELECT COUNT(enrollments.course_id) AS total
+		FROM courses
+		LEFT JOIN enrollments
+		ON courses.id = enrollments.course_id
+		GROUP BY courses.id
+	) AS enrollments_counts
+)
+ORDER BY courses_title ASC;
